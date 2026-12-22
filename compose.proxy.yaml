@@ -1,0 +1,19 @@
+# Production behind the shared Caddy stack (the "proxy" repository), which
+# terminates TLS for coach.mj-vaubecourt.fr. Enable it in .env with
+#   COMPOSE_FILE=compose.yaml:compose.proxy.yaml
+# (never together with compose.dev.yaml, which wipes the database).
+#
+# Caddy reaches nginx over the external network `proxy` under the name
+# `coach-km-web`, so no port is published on the host.
+#   docker network create proxy     # once, if it doesn't exist yet
+
+services:
+  web:
+    ports: !reset []
+    networks:
+      proxy:
+        aliases: [coach-km-web]
+
+networks:
+  proxy:
+    external: true
